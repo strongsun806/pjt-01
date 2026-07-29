@@ -10,20 +10,22 @@ file_path = Path('./data/books_20.json')  # 파일 경로 설정
 if file_path.exists():  # 파일 존재 여부 확인
     # 파일 열기
     with file_path.open('r', encoding='utf-8') as file:
-        pass  # JSON 파일을 파이썬 딕셔너리로 변환하는 코드 (json.load)
+         data = json.loads(file.read())  # JSON 데이터를 파이썬 객체로 변환
+
 
     # 3. 책 제목 리스트 생성
     # 'item' 항목을 순회하며 각 도서의 'title' 값을 리스트에 추가합니다.
     book_titles = []  # 책 제목을 저장할 빈 리스트
     for item in data['item']:  # 'item' 리스트에서 각 항목을 순회
-        pass  # 책 제목을 리스트에 추가하는 코드 (book_titles.append)
+        book_titles.append(item['title'])  # 책 제목을 리스트에 추가
 
     # 4. 결과 출력
     # 리스트에 저장된 책 제목을 출력합니다.
     print("책 제목 리스트:")
-    pass  # 책 제목을 출력하는 코드 (print(book_titles))
+    for title in book_titles:
+        print(title)
 
 else:
     # 5. 파일이 없을 경우 처리
     # 파일이 존재하지 않으면 오류 메시지를 출력합니다.
-    pass  # 파일이 존재하지 않을 때의 처리 코드 (print(f"파일이 존재하지 않습니다: {file_path}"))
+    print(f"파일이 존재하지 않습니다: {file_path}")
